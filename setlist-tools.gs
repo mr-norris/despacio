@@ -76,6 +76,7 @@ const CONFIG = {
     19: { city: 'Ghent',      year: 2024, event: 'Zebrastraat, March 2024' },
     20: { city: 'San Francisco', year: 2025, event: 'Portola Festival, September 20 & 21, 2025' },
     21: { city: 'Miami',      year: 2025, event: 'III Points Festival, October 2025' },
+    23: { city: 'New York',   year: 2026, event: 'Harryween, 2026' },
   },
 
   // Upcoming gigs whose tab number isn't known yet, recognized by the dates in the

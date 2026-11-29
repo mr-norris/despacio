@@ -93,7 +93,12 @@ ${body}
 // Tab "21-Miami" → "Miami". The sheet script already does this; this is a fallback.
 const cityName = tab => (tab || '').replace(/^\s*\d+\s*[-–—]\s*/, '').replace(/\s*\(.*\)\s*$/, '').trim();
 
-// Left-hand list. Clicking a gig opens its page, where it's expanded with its dates and
+// Event "Coachella, April 15–17 & 22–24, 2016" → "Coachella". The venue in brackets
+// comes off too: "Manchester International Festival (New Century Hall)".
+const eventName = event => (event || '').split(',')[0].replace(/\s*\(.*\)\s*$/, '').trim();
+
+// Left-hand list, by event name and year ("Coachella 2016"); the page itself is headed
+// by the city. Clicking a gig opens its page, where it's expanded with its dates and
 // the day you're reading highlighted (assets/player.js keeps that in step as you scroll).
 // On the home page every gig starts collapsed.
 function cityNav(list, current, root, isHome) {
@@ -102,14 +107,14 @@ function cityNav(list, current, root, isHome) {
 <li><a class="city about-link" href="${root}about/"${current === 'about' ? ' aria-current="page"' : ''}>About</a></li>
 ${list.map(a => {
     const href = `${root}sets/${a.slug}/`;
-    if (a !== current) return `<li><a class="city" href="${href}">${esc(a.label)}</a></li>`;
+    if (a !== current) return `<li><a class="city" href="${href}">${esc(a.navLabel)}</a></li>`;
     // A page with no dates (Despacio Classics) is a plain link, not an expander.
-    if (!a.dates.length) return `<li><a class="city" href="${href}" aria-current="page">${esc(a.label)}</a></li>`;
+    if (!a.dates.length) return `<li><a class="city" href="${href}" aria-current="page">${esc(a.navLabel)}</a></li>`;
     const multi = a.dates.length > 1;
     const dates = (a.dates.length ? a.dates : ['Setlist'])
       .map((d, i) => `<li><a href="${multi ? `#${dayId(d)}` : '#top'}"${!isHome && i === 0 ? ' class="active" aria-current="location"' : ''}>${esc(d)}</a></li>`)
       .join('');
-    return `<li><details${isHome ? '' : ' open'}><summary aria-current="page">${esc(a.label)}</summary><ul class="dates">${dates}</ul></details></li>`;
+    return `<li><details${isHome ? '' : ' open'}><summary aria-current="page">${esc(a.navLabel)}</summary><ul class="dates">${dates}</ul></details></li>`;
   }).join('\n')}
 <li><a class="city all-songs-link" href="${root}songs/"${current === 'songs' ? ' aria-current="page"' : ''}>All songs</a></li>
 </ul>
@@ -202,7 +207,7 @@ function setPage(a, list, root = '../../', isHome = false, residencies) {
   const count = a.tracks.length;
   return page({
     list, current: a, root, isHome,
-    title: `${a.label} | ${config.siteTitle}`,
+    title: `${a.navLabel} | ${config.siteTitle}`,
     description: `${a.year ? `${config.siteTitle} setlist, ${a.city}` : `${config.siteTitle}: ${a.city}`}${a.event ? `, ${a.event}` : ''}. ${count} track${count === 1 ? '' : 's'}.`,
     main: `<h1>${esc(a.label)}</h1>
 ${a.event ? `<p class="event">${esc(a.event)}</p>` : ''}
@@ -561,13 +566,17 @@ async function build() {
       let slug = slugify(r['slug'] || r['tab'] || '') || r['gid'];
       if (used.has(slug)) slug = `${slug}-${r['gid']}`;
       used.add(slug);
+      const city = r['city'] || cityName(r['tab']);
+      const gig = /^\s*\d+\s*[-–—]/.test(r['tab'] || '');
+      if (gig && !r['year']) console.warn(`No year for "${r['tab']}": add it to GIGS in setlist-tools.gs.`);
       return {
-        gid: r['gid'], slug,
-        city: r['city'] || cityName(r['tab']),
+        gid: r['gid'], slug, city,
         year: r['year'],
-        label: [r['city'] || cityName(r['tab']), r['year']].filter(Boolean).join(' '),
+        label: [city, r['year']].filter(Boolean).join(' '),
+        // Pages that aren't a gig (Despacio Classics) have no event or year.
+        navLabel: gig ? [eventName(r['event']) || city, r['year']].filter(Boolean).join(' ') : city,
         event: r['event'],
-        gig: /^\s*\d+\s*[-–—]/.test(r['tab'] || ''),
+        gig,
         order: parseFloat(r['order']) || 0,
         // Order comes from the sheet script's Position column (Unique ID order, or row
         // order for older tabs without IDs); Unique ID is the fallback.
