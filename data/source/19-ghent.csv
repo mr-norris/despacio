@@ -1,7 +1,7 @@
 ,,,,,,,,,,Administrative,ra,,,,Statistics,
 ,Show ID,Date,Ord,Time,Unique ID,Artist,Title,Ball,Recording URL,Identification Status,Status / Notes,Comments,YouTube,,Tracks,162
-,19-Ghent-D1,03/16/2024,01,16:18,19-45367-01,Offering,Love in the Darkness,No,,Identified,,,,,Tracks without ID,7
-,19-Ghent-D1,03/16/2024,02,16:30,19-45367-02,Unknown,Unknown,No,https://drive.google.com/file/d/1aJAI7ef1o5_6NBuLfbVACWkWKURrWaQj/view?usp=sharing,Unresolved,,,,,Percent identified,95.68%
+,19-Ghent-D1,03/16/2024,01,16:18,19-45367-01,Offering,Love in the Darkness,No,,Identified,,,,,Tracks without ID,5
+,19-Ghent-D1,03/16/2024,02,16:30,19-45367-02,Luis Paniagua,Aquí y Ahora (Despacio Edit),No,https://drive.google.com/file/d/1aJAI7ef1o5_6NBuLfbVACWkWKURrWaQj/view?usp=sharing,Identified,,"by crabis on Discord, via Shazam, +9.0% pitch",https://www.youtube.com/watch?v=wgLqUz1pg5M,,Percent identified,96.91%
 ,19-Ghent-D1,03/16/2024,03,16:34,19-45367-03,Unknown,Unknown,No,https://drive.google.com/file/d/1mL0vWFiBWGGYRkSja3djL0NHBfgmuzGX/view?usp=drive_link,Unresolved,,,,,,
 ,19-Ghent-D1,03/16/2024,04,16:38,19-45367-04,Li Garatonni,Here Is Silence,No,,Identified,,,,,,
 ,19-Ghent-D1,03/16/2024,05,16:42,19-45367-05,Barry White,Love Serenade (Pt. II),No,,Identified,,,,,,
@@ -108,7 +108,7 @@
 ,19-Ghent-D2,03/17/2024,23,17:56,19-45368-23,Blue Jazz TV,Chiba Girl (feat. Billy G Robinson),No,,Identified,,,,,,
 ,19-Ghent-D2,03/17/2024,24,18:10,19-45368-24,Kel-Air & Band Band,Tuareg,No,,Identified,,,,,,
 ,19-Ghent-D2,03/17/2024,25,18:14,19-45368-25,Yamasuki,Yamasuki (Asa Moto Rework),No,,Identified,,,,,,
-,19-Ghent-D2,03/17/2024,26,18:18,19-45368-26,Unknown,Unknown,No,https://drive.google.com/file/d/1Db-KRGqmFHMX9on61mprCSmBY248c5yF/view?usp=sharing,Unresolved,,synth,,,,
+,19-Ghent-D2,03/17/2024,26,18:18,19-45368-26,The Fixx,Crystal Ice Dub,No,https://drive.google.com/file/d/1Db-KRGqmFHMX9on61mprCSmBY248c5yF/view?usp=sharing,Identified,,"by crabis on Discord, via Shazam, +8.5% pitch (prev comment: synth)",https://www.youtube.com/watch?v=TDiUi585bW4,,,
 ,19-Ghent-D2,03/17/2024,27,18:22,19-45368-27,Ryuichi Sakamoto,Honneamise (2manydjs Edit),No,,Identified,,"aka ""Prototype A""",,,,
 ,19-Ghent-D2,03/17/2024,28,18:24,19-45368-28,Grace Jones,Don't Cry - It's Only The Rhythm,No,,Identified,,,,,,
 ,19-Ghent-D2,03/17/2024,29,18:26,19-45368-29,Grace Jones,Slave to the Rhythm (2manydjs Edit),No,,Identified,,Yet have to ID the version (starts with long aah pad and then isolated percussion). Not the blooded version!,,,,
@@ -168,6 +168,6 @@
 ,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,
-,,,,,,7,,,,,,,,,,
+,,,,,,5,,,,,,,,,,
 ,,,,,,162,,,,,,,,,,
-,,,,,,0.9567901235,,,,,,,,,,
+,,,,,,0.9691358025,,,,,,,,,,
