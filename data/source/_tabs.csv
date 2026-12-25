@@ -10,14 +10,14 @@ Canonical Tracks,canonical-tracks.csv,543
 17-Indio,17-indio.csv,483
 16-Miami,16-miami.csv,1
 15-Pasadena (TANP),15-pasadena-tanp.csv,154
-13-Barcelona (Sonar 2018),13-barcelona-sonar-2018.csv,6
+13-Barcelona (Sonar 2018),13-barcelona-sonar-2018.csv,11
 10-New York (Panorama),10-new-york-panorama.csv,15
 9-Indio,9-indio.csv,42
 5-Glastonbury,5-glastonbury.csv,3
-4-Barcelona (Sonar 2014),4-barcelona-sonar-2014.csv,14
+4-Barcelona (Sonar 2014),4-barcelona-sonar-2014.csv,19
 3-Camden Roundhouse,3-camden-roundhouse.csv,4
-2-Hammersmith,2-hammersmith.csv,2
-1-Manchester,1-manchester.csv,38
+2-Hammersmith,2-hammersmith.csv,4
+1-Manchester,1-manchester.csv,39
 Song DB,song-db.csv,794
 Spotify Playlist Export (Jul 20,spotify-playlist-export-jul-20.csv,668
 megalist,megalist.csv,1133
