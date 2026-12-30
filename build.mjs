@@ -441,9 +441,9 @@ function renderSongs(list, ranked) {
   return page({
     list, current: 'songs', root: '../',
     title: `All songs | ${config.siteTitle}`,
-    description: `Every song identified at a Despacio residency${ranksShown ? ', ranked by how many residencies played it' : ''}.`,
+    description: `Every song identified at a Despacio residency${ranksShown ? ', ordered by how many residencies played it' : ''}.`,
     main: `<h1>All songs</h1>
-<p class="event">${ranked.length} songs${ranksShown ? '<span class="ranked-note">, ranked by how many residencies played them</span>' : ''}.</p>
+<p class="event">${ranked.length} songs${ranksShown ? '<span class="ranked-note">, ordered by how many residencies played them</span>' : ''}.</p>
 ${playerBar}
 <div class="filter">
   <input type="search" id="song-filter" placeholder="Filter by song or artist" autocomplete="off" aria-label="Filter songs">
