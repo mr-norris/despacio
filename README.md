@@ -138,6 +138,11 @@ Most things happen on their own:
   **Submissions** tab of the links sheet. To undo some, select their rows in Submissions and
   choose **Setlist tools → Undo selected submissions**. Each track goes back to its old link
   (or to blank, to be searched again), and the row is marked Undone.
+- **A weekly report of community changes** is filed every Monday as a GitHub issue labelled
+  `sheet-changes`: tracks identified, corrected, added and removed in the last seven days,
+  tracks the site can't place yet (no Unique ID), and setlist songs with no Master Songs row.
+  No issue is filed in a week with no changes. For a report now, or over a different number
+  of days, go to **Actions → Weekly spreadsheet report → Run workflow**.
 
 ### The master song list (Master Songs tab)
 
@@ -265,3 +270,6 @@ Then open http://localhost:8080. Requires Node 20 or later; nothing to install.
 | `assets/site.css` | Page styles |
 | `assets/player.js` | YouTube player and the link replacement form |
 | `.github/workflows/build.yml` | Hourly build and deploy to GitHub Pages |
+| `.github/workflows/backup.yml` | Daily backup of the community sheet to `data/source/` |
+| `.github/workflows/weekly-report.yml` | Weekly issue listing what the community changed |
+| `scripts/weekly_report.py` | Writes that report by comparing two backups |

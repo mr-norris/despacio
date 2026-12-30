@@ -1,0 +1,57 @@
+name: Weekly spreadsheet report
+
+# Once a week, compares today's backup of the community sheet (data/source/) with the one
+# from a week ago and files what changed as a GitHub issue: tracks identified, corrected,
+# added and removed, plus what the site is still missing. No issue if nothing changed.
+on:
+  schedule:
+    - cron: '30 12 * * 1'   # Mondays, about 50 minutes after the daily backup
+  workflow_dispatch:
+    inputs:
+      days:
+        description: How many days back to compare with
+        default: '7'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # the older backup comes from git history
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare with the older backup
+        id: compare
+        env:
+          DAYS: ${{ inputs.days || '7' }}
+        run: |
+          old=$(git rev-list -1 --before="$DAYS days ago" HEAD -- data/source)
+          if [ -z "$old" ]; then echo "No backup that old yet."; exit 0; fi
+          mkdir -p "$RUNNER_TEMP/old"
+          git archive "$old" data/source | tar -x -C "$RUNNER_TEMP/old"
+          python scripts/weekly_report.py "$RUNNER_TEMP/old/data/source" > "$RUNNER_TEMP/report.md"
+          changes=$(head -1 "$RUNNER_TEMP/report.md" | sed 's/^CHANGES: //')
+          {
+            echo "Compared with the backup from $(git log -1 --format=%cs "$old") (the last $DAYS days)."
+            echo
+            tail -n +2 "$RUNNER_TEMP/report.md"
+          } > "$RUNNER_TEMP/issue.md"
+          cat "$RUNNER_TEMP/issue.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "changes=$changes" >> "$GITHUB_OUTPUT"
+      - name: File the report as an issue
+        if: steps.compare.outputs.changes != '' && steps.compare.outputs.changes != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGES: ${{ steps.compare.outputs.changes }}
+        run: |
+          gh label create sheet-changes --color 0e8a16 \
+            --description "Weekly report of changes in the community spreadsheet" 2>/dev/null || true
+          gh issue create --label sheet-changes \
+            --title "Spreadsheet changes, week to $(date -u +%F): $CHANGES" \
+            --body-file "$RUNNER_TEMP/issue.md"
