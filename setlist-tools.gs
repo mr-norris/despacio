@@ -68,6 +68,7 @@ const CONFIG = {
     5:  { city: 'Pilton',     year: 2014, event: 'Glastonbury Festival, June 25–29, 2014' },
     9:  { city: 'Indio',      year: 2016, event: 'Coachella, April 15–17 & 22–24, 2016' },
     10: { city: 'New York',   year: 2016, event: 'Panorama Festival, July 22–24, 2016' },
+    11: { city: 'New York',   year: 2018, event: 'Knockdown Center, NYC, March 29–31, 2018' },
     13: { city: 'Barcelona',  year: 2018, event: 'Sónar Festival, June 14–16, 2018' },
     15: { city: 'Pasadena',   year: 2022, event: "This Ain't No Picnic, August 27–28, 2022" },
     16: { city: 'Miami',      year: 2022, event: 'III Points Festival, October 21–22, 2022' },
