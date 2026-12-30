@@ -106,8 +106,8 @@ const eventName = event => (event || '').replace(EVENT_DATE, '').replace(/\s*\(.
 function cityNav(list, current, root, isHome) {
   return `<nav class="cities" aria-label="Gigs">
 <ul>
-<li><a class="city all-songs-link" href="${root}songs/"${current === 'songs' ? ' aria-current="page"' : ''}>All songs</a></li>
 <li><a class="city about-link" href="${root}about/"${current === 'about' ? ' aria-current="page"' : ''}>About</a></li>
+<li><a class="city all-songs-link" href="${root}songs/"${current === 'songs' ? ' aria-current="page"' : ''}>All songs</a></li>
 ${list.map(a => {
     const href = `${root}sets/${a.slug}/`;
     if (a !== current) return `<li><a class="city" href="${href}">${esc(a.navLabel)}</a></li>`;
