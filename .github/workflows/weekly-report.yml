@@ -53,5 +53,5 @@ jobs:
           gh label create sheet-changes --color 0e8a16 \
             --description "Weekly report of changes in the community spreadsheet" 2>/dev/null || true
           gh issue create --label sheet-changes \
-            --title "Spreadsheet changes, week to $(date -u +%F): $CHANGES" \
+            --title "Spreadsheet changes, week to $(date -u +%F) ($CHANGES changes)" \
             --body-file "$RUNNER_TEMP/issue.md"
