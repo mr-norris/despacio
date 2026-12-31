@@ -603,7 +603,7 @@ function pitchPage(list) {
 <div class="prose">
 <p>Records at Despacio are often not played at the speed they were made for. Most are slowed
 down, and a few are sped up. On a turntable, changing the speed changes the pitch as well. So the
-links on this site are the right songs, but not exactly what the room heard.</p>
+links on this site are the right songs, but not exactly what the audience heard.</p>
 <p><a href="${PITCH_FADER_URL}">Pitch Fader</a>, a free Chrome extension developed by crabis,
 closes that gap.</p>
 
