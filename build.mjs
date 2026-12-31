@@ -601,8 +601,8 @@ function pitchPage(list) {
     description: `Hear these tracks closer to how they sound at Despacio, slowed down with the pitch dropping too, using the Pitch Fader extension for Chrome.`,
     main: `<h1>Pitch Extension</h1>
 <div class="prose">
-<p>Records at Despacio are often not played at the speed they were made for. Most are slowed
-down, and a few are sped up. On a turntable, changing the speed changes the pitch as well. So the
+<p>Records at Despacio are often not played at the speed they were made for. Some songs are
+slowed down while others are sped up. On a turntable, changing the speed changes the pitch as well. So the
 links on this site are the right songs, but not exactly what the audience heard.</p>
 <p><a href="${PITCH_FADER_URL}">Pitch Fader</a>, a free Chrome extension developed by crabis,
 closes that gap.</p>
