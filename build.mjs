@@ -634,7 +634,7 @@ also a button to play a 45 at 33⅓.</p>
 <p>The community records the pitch of many tracks in the
 <a href="https://docs.google.com/spreadsheets/d/13JSLgoeB9lnosv_R2m4ZqYSlqM5A9y8hb4b2v_KaW7U/edit">spreadsheet of truth</a>,
 in the Pitch column of each residency's tab. A value of -7.9 means the record was played 7.9%
-slower, and lower; +2.1 means 2.1% faster. Not every track has one yet. If there is no number,
+slower; +2.1 means 2.1% faster. Not every track has one yet. If there is no number,
 trust your ears.</p>
 
 <h2>Who makes it</h2>
