@@ -93,11 +93,10 @@ ${body}
 // Tab "21-Miami" → "Miami". The sheet script already does this; this is a fallback.
 const cityName = tab => (tab || '').replace(/^\s*\d+\s*[-–—]\s*/, '').replace(/\s*\(.*\)\s*$/, '').trim();
 
-// Event "Coachella, April 15–17 & 22–24, 2016" → "Coachella": the date comes off, but other
-// commas stay ("Knockdown Center, NYC"). The venue in brackets comes off too:
-// "Manchester International Festival (New Century Hall)".
-const EVENT_DATE = /,\s*(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\b.*|\d{4}\s*)$/;
-const eventName = event => (event || '').replace(EVENT_DATE, '').replace(/\s*\(.*\)\s*$/, '').trim();
+// Event "Coachella, April 15–17 & 22–24, 2016" → "Coachella": everything from the first
+// comma comes off, so "Knockdown Center, NYC, March 29–31, 2018" is "Knockdown Center".
+// The venue in brackets comes off too: "Manchester International Festival (New Century Hall)".
+const eventName = event => (event || '').split(',')[0].replace(/\s*\(.*\)\s*$/, '').trim();
 
 // Left-hand list, by event name and year ("Coachella 2016"); the page itself is headed
 // by the city. Clicking a gig opens its page, where it's expanded with its dates and
