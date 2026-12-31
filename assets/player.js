@@ -343,7 +343,7 @@
     filterBox.addEventListener('input', apply);
   }
 
-  // All songs page: sort by Most played (the built order), A–Z by artist, or Random.
+  // All songs page: sort A–Z by artist (the built order), by Most played, or Random.
   // Reordering the rows also reorders Next/Previous, since they follow the page.
   const sortBar = document.querySelector('.sort');
   if (sortBar) {

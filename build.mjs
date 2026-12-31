@@ -195,7 +195,7 @@ function tracklist(a, root, residencies) {
   a.tracks.forEach((t, i) => {
     const d = t['date'] || '';
     if (!days.length || days[days.length - 1].date !== d) days.push({ date: d, items: [] });
-    const playedAt = a.gig || !residencies ? null : residencies.get(songId(t));
+    const playedAt = a.gig || !residencies ? null : (t.playedAt || residencies.get(songId(t)));
     days[days.length - 1].items.push(trackItem(t, i, playedAt, root));
   });
   const multi = a.dates.length > 1;
@@ -334,6 +334,27 @@ function playedAtLine(playedAt, root) {
   return `<details class="played"><summary>Played at ${playedAt.length} residencies</summary><span class="gigs">${names}</span></details>`;
 }
 
+// Despacio Classics: every song played at five or more residencies, most played first,
+// ties A–Z. Counted from the setlists (residencyIndex), not from the community sheet's
+// Canonical Tracks tab: that tab counts days, so two nights at one gig counted twice.
+// Each song is shown as its Master Songs row, or as its newest setlist entry if it has none.
+const CLASSICS_MIN = Number(config.classicsMin) || 5;
+function classicTracks(list, megalist, residencies) {
+  const rows = new Map();
+  megalist.forEach(t => {
+    [t['unique id'], masterKey(t['artist'], t['song title'])].forEach(k => { if (k && !rows.has(k)) rows.set(k, t); });
+  });
+  list.filter(a => a.gig).forEach(a => a.tracks.forEach(t => {
+    const k = songId(t);
+    if (!rows.has(k)) rows.set(k, t);
+  }));
+  return [...residencies]
+    .filter(([k, playedAt]) => playedAt.length >= CLASSICS_MIN && rows.has(k))
+    .map(([k, playedAt]) => ({ track: rows.get(k), title: String(rows.get(k)['song title']).trim(), playedAt }))
+    .sort((a, b) => (b.playedAt.length - a.playedAt.length) || azOrder(a, b))
+    .map(s => ({ ...s.track, playedAt: s.playedAt }));
+}
+
 // Which spelling to show: a definitive version wins, then the bracketed spelling,
 // then the shortest.
 const preferredTitle = titles =>
@@ -425,9 +446,12 @@ function allSongsPage(list, megalist, residencies) {
   return renderSongs(list, ranked);
 }
 
-// Draws the All songs page from a ranked list of songs.
+// Draws the All songs page from a ranked list of songs. The page lists them A–Z by
+// artist; data-rank keeps the most-played order for the Most played button.
 function renderSongs(list, ranked) {
-  const items = ranked.map((song, i) => {
+  ranked.forEach((song, i) => { song.rank = i; });
+  const items = [...ranked].sort(azOrder).map(song => {
+    const i = song.rank;
     const t = song.track;
     const play = song.yt
       ? `<button type="button" class="play" data-yt="${song.yt}" aria-expanded="false" aria-label="Play ${esc([t['artist'], song.title].filter(Boolean).join(' – '))} on YouTube">Play</button>`
@@ -452,9 +476,9 @@ function renderSongs(list, ranked) {
   return page({
     list, current: 'songs', root: '',
     title: `All songs | ${config.siteTitle}`,
-    description: `Every song identified at a Despacio residency${ranksShown ? ', ordered by how many residencies played it' : ''}.`,
+    description: `Every song identified at a Despacio residency, A–Z by artist.`,
     main: `<h1>All songs</h1>
-<p class="event">${ranked.length} songs${ranksShown ? '<span class="ranked-note">, ordered by how many residencies played them</span>' : ''}.</p>
+<p class="event">${ranked.length} songs${ranksShown ? '<span class="ranked-note" hidden>, ordered by how many residencies played them</span>' : ''}.</p>
 ${playerBar}
 <div class="filter">
   <input type="search" id="song-filter" placeholder="Filter by song or artist" autocomplete="off" aria-label="Filter songs">
@@ -462,8 +486,8 @@ ${playerBar}
 </div>
 <div class="sort" role="group" aria-label="Sort songs">
   <span class="sort-label">Sort:</span>
-  ${ranksShown ? '<button type="button" data-sort="played" aria-pressed="true">Most played</button>' : ''}
-  <button type="button" data-sort="az" aria-pressed="${ranksShown ? 'false' : 'true'}">A–Z</button>
+  <button type="button" data-sort="az" aria-pressed="true">A–Z</button>
+  ${ranksShown ? '<button type="button" data-sort="played" aria-pressed="false">Most played</button>' : ''}
   <button type="button" data-sort="random" aria-pressed="false">Random</button>
 </div>
 <ol class="tracks no-pos">
@@ -471,8 +495,9 @@ ${items}
 </ol>`,
   });
 }
-// Songs played at the same number of residencies are listed A–Z by artist, then title,
-// the same way the A–Z button sorts: "The" is ignored and songs with no artist go last.
+// A–Z by artist, then title, the same way the A–Z button sorts: "The" is ignored and songs
+// with no artist go last. Also settles ties between songs played at the same number of
+// residencies.
 const noThe = v => String(v || '').trim().replace(/^the\s+/i, '');
 const azCompare = (x, y) => x.localeCompare(y, undefined, { sensitivity: 'base', numeric: true });
 const azOrder = (a, b) => {
@@ -608,6 +633,8 @@ async function build() {
   await writeFile(join(OUT, '.nojekyll'), '');
   if (!list.length) throw new Error(`No gigs with at least ${config.minTracks || 1} tracks found in the Tracks tab.`);
   const residencies = residencyIndex(apps, byGid, list);
+  // Pages that aren't a gig (Despacio Classics) are filled from the residency counts.
+  list.filter(a => !a.gig).forEach(a => { a.tracks = classicTracks(list, megalist, residencies); a.dates = []; });
   await writeFile(join(OUT, 'index.html'), allSongsPage(list, megalist, residencies));
 
   await mkdir(join(OUT, 'about'), { recursive: true });
