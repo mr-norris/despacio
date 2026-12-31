@@ -99,6 +99,13 @@ const cityName = tab => (tab || '').replace(/^\s*\d+\s*[-–—]\s*/, '').replac
 const eventName = event => (event || '').split(',')[0].replace(/\s*\(.*\)\s*$/, '').trim();
 // The dates at the end of an event: "March 29–31, 2018", or just "2026" if that's all it gives.
 const EVENT_DATES = /(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\b.*|\b\d{4})\s*$/;
+// State (US) or country after the city on a gig page: "Miami, FL", "Ghent, BE".
+// A city not listed here is shown on its own, so add new ones as gigs are added.
+const CITY_REGION = {
+  'Manchester': 'UK', 'London': 'UK', 'Pilton': 'UK', 'Barcelona': 'ES', 'Ghent': 'BE',
+  'Indio': 'CA', 'Pasadena': 'CA', 'San Francisco': 'CA', 'New York': 'NY', 'Miami': 'FL',
+};
+const cityRegion = city => [city, CITY_REGION[String(city || '').trim()]].filter(Boolean).join(', ');
 const eventDates = event => ((event || '').match(EVENT_DATES) || [''])[0].trim();
 
 // Left-hand list, by event name and year ("Coachella 2016"); the page itself has the same
@@ -215,7 +222,7 @@ function setPage(a, list, root, residencies) {
     // A gig is headed by its name in the left-hand list, with its city and dates underneath.
     main: `<h1>${esc(a.navLabel)}</h1>
 ${a.gig
-    ? `<p class="event">${esc([a.city, eventDates(a.event) || a.year].filter(Boolean).join(' · '))}</p>`
+    ? `<p class="event">${esc([cityRegion(a.city), eventDates(a.event) || a.year].filter(Boolean).join(' · '))}</p>`
     : (a.event ? `<p class="event">${esc(a.event)}</p>` : '')}
 ${count ? playerBar + tracklist(a, root, residencies) : '<p class="empty">No tracks on this setlist yet.</p>'}`,
   });
