@@ -72,12 +72,12 @@ const CONFIG = {
     13: { city: 'Barcelona',  year: 2018, event: 'Sónar Festival, June 14–16, 2018' },
     15: { city: 'Pasadena',   year: 2022, event: "This Ain't No Picnic, August 27–28, 2022" },
     16: { city: 'Miami',      year: 2022, event: 'III Points Festival, October 21–22, 2022' },
-    17: { city: 'Indio',      year: 2023, event: 'Coachella, April 2023' },
+    17: { city: 'Indio',      year: 2023, event: 'Coachella, April 14–16 & 21–23, 2023' },
     18: { city: 'Miami',      year: 2023, event: 'III Points Festival, October 20–21, 2023' },
-    19: { city: 'Ghent',      year: 2024, event: 'Zebrastraat, March 2024' },
+    19: { city: 'Ghent',      year: 2024, event: 'Zebrastraat, March 16–17, 2024' },
     20: { city: 'San Francisco', year: 2025, event: 'Portola Festival, September 20 & 21, 2025' },
-    21: { city: 'Miami',      year: 2025, event: 'III Points Festival, October 2025' },
-    23: { city: 'New York',   year: 2026, event: 'Harryween, 2026' },
+    21: { city: 'Miami',      year: 2025, event: 'III Points Festival, October 17–18, 2025' },
+    23: { city: 'New York',   year: 2026, event: 'Harryween, October 31, 2026' },
   },
 
   // Upcoming gigs whose tab number isn't known yet, recognized by the dates in the
