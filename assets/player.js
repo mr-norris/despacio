@@ -100,7 +100,15 @@
     updateUi();
     history.replaceState(null, '', `#${track.id}`);
     if (follow && document.visibilityState === 'visible') {
-      track.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      // Put the row at the top, just under the pinned player bar, so its title and the
+      // video that opens beneath it are both on screen. ('nearest' left the row at the
+      // bottom edge with the video below the fold.) The bar is taller on a phone, so
+      // measure it rather than rely on the row's scroll margin.
+      const top = track.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 8;
+      // Glide to a nearby row; jump straight to a far one (Shuffle can be 1,000 rows away,
+      // and gliding there takes seconds).
+      const far = Math.abs(top - window.scrollY) > window.innerHeight * 2;
+      window.scrollTo({ top: Math.max(0, top), behavior: far ? 'instant' : 'smooth' });
     }
 
     const gen = generation;
