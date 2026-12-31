@@ -1,4 +1,4 @@
-// Builds the site into _site/: a home page plus sets/<slug>/index.html for each
+// Builds the site into _site/: a home page (All songs) plus sets/<slug>/index.html for each
 // appearance. Reads the published CSVs of your links sheet. No dependencies; Node 20+.
 //
 //   node build.mjs            build from the live sheet
@@ -102,12 +102,11 @@ const eventName = event => (event || '').replace(EVENT_DATE, '').replace(/\s*\(.
 // Left-hand list, by event name and year ("Coachella 2016"); the page itself is headed
 // by the city. Clicking a gig opens its page, where it's expanded with its dates and
 // the day you're reading highlighted (assets/player.js keeps that in step as you scroll).
-// On the home page every gig starts collapsed.
-function cityNav(list, current, root, isHome) {
+function cityNav(list, current, root) {
   return `<nav class="cities" aria-label="Gigs">
 <ul>
 <li><a class="city about-link" href="${root}about/"${current === 'about' ? ' aria-current="page"' : ''}>About</a></li>
-<li><a class="city all-songs-link" href="${root}songs/"${current === 'songs' ? ' aria-current="page"' : ''}>All songs</a></li>
+<li><a class="city all-songs-link" href="${root || './'}"${current === 'songs' ? ' aria-current="page"' : ''}>All songs</a></li>
 ${list.map(a => {
     const href = `${root}sets/${a.slug}/`;
     if (a !== current) return `<li><a class="city" href="${href}">${esc(a.navLabel)}</a></li>`;
@@ -115,9 +114,9 @@ ${list.map(a => {
     if (!a.dates.length) return `<li><a class="city" href="${href}" aria-current="page">${esc(a.navLabel)}</a></li>`;
     const multi = a.dates.length > 1;
     const dates = (a.dates.length ? a.dates : ['Setlist'])
-      .map((d, i) => `<li><a href="${multi ? `#${dayId(d)}` : '#top'}"${!isHome && i === 0 ? ' class="active" aria-current="location"' : ''}>${esc(d)}</a></li>`)
+      .map((d, i) => `<li><a href="${multi ? `#${dayId(d)}` : '#top'}"${i === 0 ? ' class="active" aria-current="location"' : ''}>${esc(d)}</a></li>`)
       .join('');
-    return `<li><details${isHome ? '' : ' open'}><summary aria-current="page">${esc(a.navLabel)}</summary><ul class="dates">${dates}</ul></details></li>`;
+    return `<li><details open><summary aria-current="page">${esc(a.navLabel)}</summary><ul class="dates">${dates}</ul></details></li>`;
   }).join('\n')}
 </ul>
 </nav>`;
@@ -158,12 +157,12 @@ function songLine(artist, title) {
   return `<span class="line">${artist ? `<span class="artist">${esc(artist)}</span><span class="sep"> – </span>` : ''}<span class="title">${esc(title)}</span></span>`;
 }
 
-function page({ list, current, root, main, title, description, isHome }) {
+function page({ list, current, root, main, title, description }) {
   return layout({
     title, description, root,
     body: `<a class="site-title" href="${root || './'}">${esc(config.siteTitle)}</a>
 <div class="layout">
-${cityNav(list, current, root, isHome)}
+${cityNav(list, current, root)}
 <main>
 ${main}
 </main>
@@ -205,10 +204,10 @@ ${day.items.join('\n')}
 </ol>`).join('\n');
 }
 
-function setPage(a, list, root = '../../', isHome = false, residencies) {
+function setPage(a, list, root, residencies) {
   const count = a.tracks.length;
   return page({
-    list, current: a, root, isHome,
+    list, current: a, root,
     title: `${a.navLabel} | ${config.siteTitle}`,
     description: `${a.year ? `${config.siteTitle} setlist, ${a.city}` : `${config.siteTitle}: ${a.city}`}${a.event ? `, ${a.event}` : ''}. ${count} track${count === 1 ? '' : 's'}.`,
     main: `<h1>${esc(a.label)}</h1>
@@ -217,8 +216,20 @@ ${count ? playerBar + tracklist(a, root, residencies) : '<p class="empty">No tra
   });
 }
 
-// The home page is the most recent gig's setlist.
-const homePage = (list, residencies) => setPage(list[0], list, '', true, residencies);
+// The home page is the All songs page (allSongsPage, below). Its old address, songs/,
+// forwards there and keeps the #song part of a link.
+const songsRedirect = () => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All songs | ${esc(config.siteTitle)}</title>
+<link rel="canonical" href="../">
+<script>location.replace('../' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=../"></noscript>
+</head>
+<body><p><a href="../">All songs</a></p></body>
+</html>
+`;
 
 // Tags that fold an entry into the original song: it's the same record, just labelled
 // differently.
@@ -422,7 +433,7 @@ function renderSongs(list, ranked) {
       ? `<button type="button" class="play" data-yt="${song.yt}" aria-expanded="false" aria-label="Play ${esc([t['artist'], song.title].filter(Boolean).join(' – '))} on YouTube">Play</button>`
       : '';
     const fix = canSubmit ? `<button type="button" class="fix">${song.yt ? 'Wrong link?' : 'Add link'}</button>` : '';
-    const playedAt = playedAtLine(song.playedAt, '../');
+    const playedAt = playedAtLine(song.playedAt, '');
     const meta = [
       playedAt || (song.plays ? `${song.plays} residenc${song.plays === 1 ? 'y' : 'ies'}` : ''),
       song.versions > 1 ? `${song.versions} versions` : '',
@@ -439,7 +450,7 @@ function renderSongs(list, ranked) {
 
   const ranksShown = ranked.some(song => song.plays > 0);
   return page({
-    list, current: 'songs', root: '../',
+    list, current: 'songs', root: '',
     title: `All songs | ${config.siteTitle}`,
     description: `Every song identified at a Despacio residency${ranksShown ? ', ordered by how many residencies played it' : ''}.`,
     main: `<h1>All songs</h1>
@@ -597,17 +608,17 @@ async function build() {
   await writeFile(join(OUT, '.nojekyll'), '');
   if (!list.length) throw new Error(`No gigs with at least ${config.minTracks || 1} tracks found in the Tracks tab.`);
   const residencies = residencyIndex(apps, byGid, list);
-  await writeFile(join(OUT, 'index.html'), homePage(list, residencies));
+  await writeFile(join(OUT, 'index.html'), allSongsPage(list, megalist, residencies));
 
   await mkdir(join(OUT, 'about'), { recursive: true });
   await writeFile(join(OUT, 'about', 'index.html'), aboutPage(list));
   await mkdir(join(OUT, 'songs'), { recursive: true });
-  await writeFile(join(OUT, 'songs', 'index.html'), allSongsPage(list, megalist, residencies));
+  await writeFile(join(OUT, 'songs', 'index.html'), songsRedirect());
 
   for (let i = 0; i < list.length; i++) {
     const dir = join(OUT, 'sets', list[i].slug);
     await mkdir(dir, { recursive: true });
-    await writeFile(join(dir, 'index.html'), setPage(list[i], list, '../../', false, residencies));
+    await writeFile(join(dir, 'index.html'), setPage(list[i], list, '../../', residencies));
   }
   console.log(`Built ${list.length} appearance pages and ${tracks.length} tracks into ${OUT}/`);
   console.log(`All songs page: ${megalist.length} rows from the "${allSongsTab}" tab.`);
