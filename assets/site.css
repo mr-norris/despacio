@@ -40,7 +40,7 @@ h1 {
 .cities summary::-webkit-details-marker { display: none; }
 .cities .city:hover, .cities summary:hover { color: var(--ink); }
 .cities summary[aria-current="page"] { color: var(--ink); font-weight: 700; }
-.cities .about-link { margin-bottom: .6rem; }
+.cities .pitch-link { margin-bottom: .6rem; }
 .cities .city[aria-current="page"] { color: var(--ink); font-weight: 700; }
 .cities .dates { padding: .1rem 0 .5rem 1rem; }
 .cities .dates a { display: block; padding: .2rem 0; color: var(--muted); text-decoration: none; font-variant-numeric: tabular-nums; }
@@ -59,6 +59,8 @@ h1 + .prose { margin-top: 1.5rem; }
 .prose h2 { margin: 2rem 0 .4rem; font-size: 1.05rem; font-weight: 600; }
 .prose p { margin: 0; }
 .prose p + p { margin-top: .8rem; }
+.prose ol { margin: .4rem 0 0; padding-left: 1.4rem; }
+.prose ol + p { margin-top: .8rem; }
 .prose a { color: var(--ink); }
 
 /* All songs filter */

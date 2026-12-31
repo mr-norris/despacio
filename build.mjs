@@ -114,7 +114,8 @@ const eventDates = event => ((event || '').match(EVENT_DATES) || [''])[0].trim()
 function cityNav(list, current, root) {
   return `<nav class="cities" aria-label="Gigs">
 <ul>
-<li><a class="city about-link" href="${root}about/"${current === 'about' ? ' aria-current="page"' : ''}>About</a></li>
+<li><a class="city" href="${root}about/"${current === 'about' ? ' aria-current="page"' : ''}>About</a></li>
+<li><a class="city pitch-link" href="${root}pitch-extension/"${current === 'pitch' ? ' aria-current="page"' : ''}>Pitch Extension</a></li>
 <li><a class="city all-songs-link" href="${root || './'}"${current === 'songs' ? ' aria-current="page"' : ''}>All songs</a></li>
 ${list.map(a => {
     const href = `${root}sets/${a.slug}/`;
@@ -590,6 +591,59 @@ New links are found overnight.</p>
 
 /* ---------- build ---------- */
 
+// Pitch Extension page: why you'd want it, where to get it, how to use it.
+// Edit the text here; it rebuilds with the site.
+const PITCH_FADER_URL = 'https://chromewebstore.google.com/detail/pitch-fader/fbfieofdmccihgcokcnaiagbmeoimdac';
+function pitchPage(list) {
+  return page({
+    list, current: 'pitch', root: '../',
+    title: `Pitch Extension | ${config.siteTitle}`,
+    description: `Hear these tracks closer to how they sound at Despacio, slowed down with the pitch dropping too, using the Pitch Fader extension for Chrome.`,
+    main: `<h1>Pitch Extension</h1>
+<div class="prose">
+<p>Records at Despacio are often not played at the speed they were made for. Most are slowed
+down, and a few are sped up. On a turntable, changing the speed changes the pitch as well. So the
+links on this site are the right songs, but not exactly what the room heard.</p>
+<p><a href="${PITCH_FADER_URL}">Pitch Fader</a>, a free Chrome extension developed by crabis,
+closes that gap.</p>
+
+<h2>Why not YouTube's own speed setting?</h2>
+<p>YouTube can slow a video down, but it keeps the pitch where it was, which isn't how a record
+behaves. Slow a record down and it plays lower as well as slower. Pitch Fader makes speed and
+pitch move together, like the pitch fader on a turntable.</p>
+
+<h2>Install it</h2>
+<ol>
+<li>In Chrome on a computer, open <a href="${PITCH_FADER_URL}">Pitch Fader in the Chrome Web Store</a>.</li>
+<li>Choose <strong>Add to Chrome</strong>.</li>
+<li>Pin it to the toolbar so the fader is one click away: open the puzzle-piece menu and choose
+the pin next to Pitch Fader.</li>
+</ol>
+
+<h2>Use it here</h2>
+<ol>
+<li>Press <strong>Play</strong> on any track on this site.</li>
+<li>Click the Pitch Fader button in Chrome's toolbar.</li>
+<li>Move the fader. It goes up to 16% slower or faster, in steps of 0.1%.</li>
+</ol>
+<p>Your setting carries over from track to track in the same tab, so it works with
+<strong>Autoplay</strong>. <strong>Reset</strong> puts YouTube back exactly as it was. There is
+also a button to play a 45 at 33⅓.</p>
+
+<h2>What to set it to</h2>
+<p>The community records the pitch of many tracks in the
+<a href="https://docs.google.com/spreadsheets/d/13JSLgoeB9lnosv_R2m4ZqYSlqM5A9y8hb4b2v_KaW7U/edit">spreadsheet of truth</a>,
+in the Pitch column of each residency's tab. A value of -7.9 means the record was played 7.9%
+slower, and lower; +2.1 means 2.1% faster. Not every track has one yet. If there is no number,
+trust your ears.</p>
+
+<h2>Who makes it</h2>
+<p>Pitch Fader is made by crabis, one of the community's song ID heroes. It is a separate project from this site.</p>
+
+</div>`,
+  });
+}
+
 async function build() {
   if (config.pubId.startsWith('PASTE')) throw new Error('Fill in pubId, appearancesGid and tracksGid in config.json.');
 
@@ -651,6 +705,8 @@ async function build() {
 
   await mkdir(join(OUT, 'about'), { recursive: true });
   await writeFile(join(OUT, 'about', 'index.html'), aboutPage(list));
+  await mkdir(join(OUT, 'pitch-extension'), { recursive: true });
+  await writeFile(join(OUT, 'pitch-extension', 'index.html'), pitchPage(list));
   await mkdir(join(OUT, 'songs'), { recursive: true });
   await writeFile(join(OUT, 'songs', 'index.html'), songsRedirect());
 
