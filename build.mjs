@@ -609,7 +609,7 @@ closes that gap.</p>
 
 <h2>Why not YouTube's own speed setting?</h2>
 <p>YouTube can slow a video down, but it keeps the pitch where it was, which isn't how a record
-behaves. Slow a record down and it plays lower as well as slower. Pitch Fader makes speed and
+behaves. Slow a record down and it plays lower as well as slower. <a href="${PITCH_FADER_URL}">Pitch Fader</a> makes speed and
 pitch move together, like the pitch fader on a turntable.</p>
 
 <h2>Install it</h2>
@@ -617,13 +617,13 @@ pitch move together, like the pitch fader on a turntable.</p>
 <li>In Chrome on a computer, open <a href="${PITCH_FADER_URL}">Pitch Fader in the Chrome Web Store</a>.</li>
 <li>Choose <strong>Add to Chrome</strong>.</li>
 <li>Pin it to the toolbar so the fader is one click away: open the puzzle-piece menu and choose
-the pin next to Pitch Fader.</li>
+the pin next to <a href="${PITCH_FADER_URL}">Pitch Fader</a>.</li>
 </ol>
 
 <h2>Use it here</h2>
 <ol>
 <li>Press <strong>Play</strong> on any track on this site.</li>
-<li>Click the Pitch Fader button in Chrome's toolbar.</li>
+<li>Click the <a href="${PITCH_FADER_URL}">Pitch Fader</a> button in Chrome's toolbar.</li>
 <li>Move the fader. It goes up to 16% slower or faster, in steps of 0.1%.</li>
 </ol>
 <p>Your setting carries over from track to track in the same tab, so it works with
@@ -638,7 +638,7 @@ slower; +2.1 means 2.1% faster. Not every track has one yet. If there is no numb
 trust your ears.</p>
 
 <h2>Who makes it</h2>
-<p>Pitch Fader is made by crabis, one of the community's song ID heroes. It is a separate project from this site.</p>
+<p><a href="${PITCH_FADER_URL}">Pitch Fader</a> is made by crabis, one of the community's song ID heroes. It is a separate project from this site.</p>
 
 </div>`,
   });
