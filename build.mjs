@@ -97,9 +97,12 @@ const cityName = tab => (tab || '').replace(/^\s*\d+\s*[-–—]\s*/, '').replac
 // comma comes off, so "Knockdown Center, NYC, March 29–31, 2018" is "Knockdown Center".
 // The venue in brackets comes off too: "Manchester International Festival (New Century Hall)".
 const eventName = event => (event || '').split(',')[0].replace(/\s*\(.*\)\s*$/, '').trim();
+// The dates at the end of an event: "March 29–31, 2018", or just "2026" if that's all it gives.
+const EVENT_DATES = /(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\b.*|\b\d{4})\s*$/;
+const eventDates = event => ((event || '').match(EVENT_DATES) || [''])[0].trim();
 
-// Left-hand list, by event name and year ("Coachella 2016"); the page itself is headed
-// by the city. Clicking a gig opens its page, where it's expanded with its dates and
+// Left-hand list, by event name and year ("Coachella 2016"); the page itself has the same
+// heading. Clicking a gig opens its page, where it's expanded with its dates and
 // the day you're reading highlighted (assets/player.js keeps that in step as you scroll).
 function cityNav(list, current, root) {
   return `<nav class="cities" aria-label="Gigs">
@@ -209,8 +212,11 @@ function setPage(a, list, root, residencies) {
     list, current: a, root,
     title: `${a.navLabel} | ${config.siteTitle}`,
     description: `${a.year ? `${config.siteTitle} setlist, ${a.city}` : `${config.siteTitle}: ${a.city}`}${a.event ? `, ${a.event}` : ''}. ${count} track${count === 1 ? '' : 's'}.`,
-    main: `<h1>${esc(a.label)}</h1>
-${a.event ? `<p class="event">${esc(a.event)}</p>` : ''}
+    // A gig is headed by its name in the left-hand list, with its city and dates underneath.
+    main: `<h1>${esc(a.navLabel)}</h1>
+${a.gig
+    ? `<p class="event">${esc([a.city, eventDates(a.event) || a.year].filter(Boolean).join(' · '))}</p>`
+    : (a.event ? `<p class="event">${esc(a.event)}</p>` : '')}
 ${count ? playerBar + tracklist(a, root, residencies) : '<p class="empty">No tracks on this setlist yet.</p>'}`,
   });
 }
