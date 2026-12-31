@@ -492,7 +492,7 @@ function renderSongs(list, ranked) {
     description: `Every song identified at a Despacio residency, A–Z by artist.`,
     main: `<h1>All songs</h1>
 <p class="event">${ranked.length} songs${ranksShown ? '<span class="ranked-note" hidden>, ordered by how many residencies played them</span>' : ''}.</p>
-${playerBar}
+${playerBar.replace('data-action="shuffle" aria-pressed="false"', 'data-action="shuffle" aria-pressed="true"')}
 <div class="filter">
   <input type="search" id="song-filter" placeholder="Filter by song or artist" autocomplete="off" aria-label="Filter songs">
   <p class="filter-count" aria-live="polite"></p>

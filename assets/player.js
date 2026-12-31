@@ -10,7 +10,8 @@
   const nowEl = bar && bar.querySelector('.now');
   const autoplayBox = bar && bar.querySelector('.autoplay input');
   const shuffleBtn = bar && bar.querySelector('[data-action="shuffle"]'); // All songs page only
-  let shuffle = false;
+  // The All songs page is built with Shuffle already pressed, so it starts on there.
+  let shuffle = !!shuffleBtn && shuffleBtn.getAttribute('aria-pressed') === 'true';
   // Shuffle plays every song once before any repeats. `played` is this pass's songs;
   // `heard` is the order they actually played in, so Previous/Next can walk back and
   // forth through it like a music app's history. `at` is where we are in `heard`.
