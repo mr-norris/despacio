@@ -226,7 +226,10 @@ Every few weeks, or after a new residency is identified:
 - Gigs with fewer than 25 tracks don't appear (`minTracks` in `config.json`).
 - Tracks titled as a 2manydjs Edit, Despacio Edit, Unknown Version or Unknown Edit are searched as the original song.
 - Gigs appear newest first. Each city expands to show its dates (MM/DD/YYYY).
-- Tracks are ordered by Unique ID. Rows without a Unique ID, and notes rows, are left out.
+- Tracks are ordered by Unique ID. Notes rows are left out. A row without a Unique ID is kept
+  only if it names a song marked Identified: it gets an `unplaced-…` ID, counts as a residency
+  for its song on All songs and Despacio Classics, and stays off the gig's running order until
+  the community gives it a Unique ID.
 - Tracks marked Unknown for both artist and title show as "Unknown - Unknown" and are never searched.
 - The nightly search works newest gig first, down each setlist in order.
 - Each setlist has a player bar (Previous, Play/Pause, Next). With **Autoplay** on, the next

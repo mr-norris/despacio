@@ -46,6 +46,9 @@ const CONFIG = {
     plays: ['plays', 'times played', 'play count', 'count', 'played', 'played at', 'gigs', 'residencies', 'total'],
   },
   TRACKS: 'Tracks',
+  // Unique ID given to an identified track with no Unique ID in a tab that uses them:
+  // counted as a residency for its song, but not shown in the gig's running order.
+  UNPLACED_PREFIX: 'unplaced-',
   // Your own hand-curated song list. One row per song; its links win everywhere.
   MASTER: 'Master Songs',
   // Also matches: other titles setlists use for this song, separated by | (e.g. "Sports Man").
@@ -403,12 +406,15 @@ function syncFromSource() {
       let lastDate = ''; // rows with a blank Date take the date of the row above
 
       const gid = s.getSheetId();
-      // Tabs with Unique IDs are ordered by them, and rows without one are left out
-      // (tracks fans couldn't place). Older tabs with no Unique IDs at all use the
-      // order of their rows instead.
+      // Tabs with Unique IDs are ordered by them. Rows without one are tracks fans
+      // couldn't place in the set: an identified one is kept as an "unplaced" row
+      // (Unique ID "unplaced-…"), which the site counts as a residency for its song
+      // but leaves off the gig's running order; the rest are left out. Older tabs with
+      // no Unique IDs at all use the order of their rows instead.
       const hasIds = cId >= 0 && body.some(r => String(r[cId]).trim());
       const seen = {};
       const tabRows = [];
+      const unplaced = [];
       body.forEach(r => {
         const artist = String(r[cA]).trim();
         const title = String(r[cT]).trim();
@@ -420,8 +426,15 @@ function syncFromSource() {
         if (required && !required.every(c => String(r[c]).trim())) return;
         if (cSt >= 0 && /^administrative$/i.test(String(r[cSt]).trim())) return;
         let id = cId >= 0 ? String(r[cId]).trim() : '';
-        if (!id) {
-          if (hasIds) return;
+        const loose = !id && hasIds;
+        if (loose) {
+          // Only a named song the community has marked Identified (where the tab says).
+          if (!artist || !title || isUnknown_(artist) || isUnknown_(title)) return;
+          if (cSt >= 0 && !/^identified$/i.test(String(r[cSt]).trim())) return;
+          const base = slugify_(`${artist} ${title}`) || 'track';
+          seen[base] = (seen[base] || 0) + 1;
+          id = `${CONFIG.UNPLACED_PREFIX}${base}-${seen[base]}`;
+        } else if (!id) {
           // No Unique IDs in this tab: make one from the song, so links stay with
           // the right track even if fans insert or move rows.
           const base = slugify_(`${artist} ${title}`) || 'track';
@@ -455,9 +468,18 @@ function syncFromSource() {
         else if (url) row[T.Status] = CONFIG.STATUS.FOUND;
         else if (isUnknown_(artist) && isUnknown_(title)) row[T.Status] = CONFIG.STATUS.UNKNOWN;
         else if (same && p[T.Status] === CONFIG.STATUS.NO_MATCH) row[T.Status] = CONFIG.STATUS.NO_MATCH;
-        tabRows.push(row);
+        (loose ? unplaced : tabRows).push(row);
       });
       if (hasIds) tabRows.sort((a, b) => byId_(a[T['Unique ID']], b[T['Unique ID']]));
+      // Unplaced rows go after the set, and only for songs not already placed in it.
+      const placedSongs = {};
+      tabRows.forEach(row => { placedSongs[masterKey_(row[T.Artist], row[T['Song Title']])] = true; });
+      unplaced.forEach(row => {
+        const k = masterKey_(row[T.Artist], row[T['Song Title']]);
+        if (placedSongs[k]) return;
+        placedSongs[k] = true;
+        tabRows.push(row);
+      });
       tabRows.forEach((row, i) => { row[T.Position] = i + 1; out.push(row); });
     });
 

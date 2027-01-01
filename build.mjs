@@ -48,6 +48,8 @@ async function loadCSV(gid, label) {
 }
 
 const isUnknown = v => /^unknown$/i.test((v || '').trim());
+// The sheet script's Unique ID for an identified track it couldn't place in the set.
+const isUnplaced = t => /^unplaced-/.test(t['unique id'] || '');
 const byId = (a, b) => a.localeCompare(b, undefined, { numeric: true });
 const slugify = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -313,7 +315,7 @@ const songId = t => t['master row'] || masterKey(t['artist'], t['song title']);
 // Every residency each song was played at, newest first: song id → [{ label, path }].
 // Worked out from the setlists at every build, so a new gig is included automatically.
 // Residencies too small to have a page are listed without a link.
-function residencyIndex(apps, byGid, list) {
+function residencyIndex(apps, byGid, list, unplacedByGid = {}) {
   const pages = new Map(list.map(a => [a.gid, a]));
   const gigs = apps
     .filter(r => r['gid'] && /^\s*\d+\s*[-–—]/.test(r['tab'] || ''))
@@ -324,12 +326,14 @@ function residencyIndex(apps, byGid, list) {
   gigs.forEach(g => {
     const page = pages.get(g.gid);
     const seen = new Set();
-    (byGid[g.gid] || []).forEach(t => {
+    // Placed tracks first, so the link goes to the song's row when it has one. An
+    // unplaced track has no row on the gig's page, so its link goes to the page itself.
+    [...(byGid[g.gid] || []), ...(unplacedByGid[g.gid] || [])].forEach(t => {
       if (!t['song title'] || isUnknown(t['song title'])) return;
       const k = songId(t);
       if (seen.has(k)) return; // first time it was played at this gig
       seen.add(k);
-      const path = page ? `sets/${page.slug}/#t-${slugify(t['unique id'])}` : '';
+      const path = !page ? '' : isUnplaced(t) ? `sets/${page.slug}/` : `sets/${page.slug}/#t-${slugify(t['unique id'])}`;
       (index.get(k) || index.set(k, []).get(k)).push({ label: g.label, path });
     });
   });
@@ -652,8 +656,10 @@ async function build() {
     loadCSV(config.tracksGid, 'Tracks'),
   ]);
 
-  const byGid = {};
-  tracks.forEach(t => { (byGid[t['gid']] ||= []).push(t); });
+  // Unplaced tracks (identified at a gig, but with no Unique ID yet, so no place in the
+  // running order) count toward their song's residencies and stay off the gig's page.
+  const byGid = {}, unplacedByGid = {};
+  tracks.forEach(t => { ((isUnplaced(t) ? unplacedByGid : byGid)[t['gid']] ||= []).push(t); });
   // The megalist tab has no page of its own; it feeds the All songs page.
   const allSongsTab = (config.allSongsTab || 'megalist').trim().toLowerCase();
   const megalist = tracks.filter(t => String(t['appearance'] || '').trim().toLowerCase() === allSongsTab);
@@ -698,7 +704,7 @@ async function build() {
   await cp('assets', join(OUT, 'assets'), { recursive: true });
   await writeFile(join(OUT, '.nojekyll'), '');
   if (!list.length) throw new Error(`No gigs with at least ${config.minTracks || 1} tracks found in the Tracks tab.`);
-  const residencies = residencyIndex(apps, byGid, list);
+  const residencies = residencyIndex(apps, byGid, list, unplacedByGid);
   // Pages that aren't a gig (Despacio Classics) are filled from the residency counts.
   list.filter(a => !a.gig).forEach(a => { a.tracks = classicTracks(list, megalist, residencies); a.dates = []; });
   await writeFile(join(OUT, 'index.html'), allSongsPage(list, megalist, residencies));
