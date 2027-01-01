@@ -1,11 +1,11 @@
 ,Show ID,Date,Ord,Time,Unique ID,Artist,Title,Ball,Recording URL,Identification Status,Status / Notes,Comments,YouTube,Pitch,BPM
 ,,,,,,Daft Punk,Da Funk,Unknown,https://www.youtube.com/watch?v=UWQTvfGXw9A & https://www.youtube.com/watch?v=YGlHZStq9Ck,Identified,,,https://www.youtube.com/watch?v=PwILkY9gRrc,-6.8,103.7
 ,,,,,,Waffles,Uriah,Unknown,https://www.youtube.com/watch?v=zdDuRNbNwS0,Identified,,,https://www.youtube.com/watch?v=HvWiRr_4r14,-3.3,112.0
-,,,,,,Kool & the Gang,Jungle Boogie (2manydjs Edit),Yes,https://www.youtube.com/watch?v=BXw-Pi2lD9E,Identified,,,,,
-,,,,,,Topo,"Ba Ba Go, Go",Unknown,https://www.youtube.com/watch?v=TYGh5zeuaZc,Identified,,,https://www.youtube.com/watch?v=uct2FMRColk,,
+,,,,,,Kool & the Gang,Jungle Boogie (2manydjs Edit),Yes,https://www.youtube.com/watch?v=BXw-Pi2lD9E,Identified,,,,0.0,105.5
+,,,,,,Topo,"Ba Ba Go, Go",Unknown,https://www.youtube.com/watch?v=TYGh5zeuaZc,Identified,,,https://www.youtube.com/watch?v=uct2FMRColk,-5.0,94.4
 ,,,,,,Flash and the Pan,"Midnight Man (12"" Extended Version)",Unknown,https://www.youtube.com/watch?v=xDhJI5DOJIo,Identified,,,https://www.youtube.com/watch?v=QIVxFn03ZNA,-7.9,110.5
-,,,,,,Nitzer Ebb,Join In The Chant (Burn!),Unknown,https://www.youtube.com/watch?v=zrKvtVpM_04,Identified,,,,,
-,,,,,,Tame Impala,Let It Happen (Soulwax Remix),Unknown,https://www.youtube.com/watch?v=C1r7WYXpZLQ,Identified,,,https://www.youtube.com/watch?v=tfr-h6BaYN8,-1.4,
+,,,,,,Nitzer Ebb,Join In The Chant (Burn!),Unknown,https://www.youtube.com/watch?v=zrKvtVpM_04,Identified,,,,-5.2,114.4
+,,,,,,Tame Impala,Let It Happen (Soulwax Remix),Unknown,https://www.youtube.com/watch?v=C1r7WYXpZLQ,Identified,,,https://www.youtube.com/watch?v=tfr-h6BaYN8,-1.4,123.2
 ,,,,,,Unknown,?2,Unknown,https://www.youtube.com/watch?v=C1r7WYXpZLQ,Unresolved,,,,,
 ,,,,,,Unknown,?3,Unknown,https://www.youtube.com/watch?v=C1r7WYXpZLQ,Unresolved,,,,,
 ,,,,,,Heart ,Magic Man,Unknown,,Identified,,,https://www.youtube.com/watch?v=3vlAdMeZSfw,,
@@ -13,3 +13,5 @@
 ,,,,,,Sexual Harassment,I Need A Freak,Unknown,,Identified,,,,,
 ,,,,,,Exile ,Kiss You All Over,Unknown,,Identified,,,,,
 ,,,,,,LCD Soundsystem,45:33 (Prince Language Remix),Unknown,,Identified,,,,,
+,,,,,,Uele Kalabubu Et Sa Tribu,Matata (2manydjs Edit),Unknown,https://www.youtube.com/watch?v=SVi5oyVG9as,Identified,,"by crabis on Discord, by ear and via Shazam, -3.0% pitch; filmed 23 July 2016, from the start of the video",,-3.0,96.6
+,,,,,,Soulwax,Heaven Scent (feat. Chloë Sevigny) (DEEWEEDUB),Unknown,https://www.youtube.com/watch?v=SVi5oyVG9as,Identified,,"by crabis on Discord, by ear and via Shazam, -6.2% pitch; same video, follows Matata from about 1:30",https://www.youtube.com/watch?v=-H8-13xECg0,-6.2,96.6
